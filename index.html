@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Judge or mentor at a Build City hackathon</title>
 <meta name="description" content="Builders make something in a day or an evening, then demo it live. Apply to judge or mentor at our hackathons in New York." />
+<meta name="robots" content="noindex" />
 <meta name="theme-color" content="#E9E1CD" />
 <meta property="og:title" content="Judge or mentor at a Build City hackathon" />
 <meta property="og:description" content="Builders make something in a day or an evening, then demo it live. Apply to judge or mentor at our hackathons in New York." />
@@ -235,6 +236,8 @@
 </head>
 <body>
 <div class="band" aria-hidden="true"></div>
+
+<p style="margin:0;padding:8px 16px;background:#322E25;color:#F7F3EA;font-size:13px;text-align:center">Preview for review. This form doesn't send anything.</p>
 
 <header class="top">
   <div class="wrap">
@@ -596,7 +599,7 @@ function doPost(e) {
    one, then Deploy → Manage deployments → pencil → New version.)
 
    ================================================ */
-const SUBMIT_ENDPOINT = "https://script.google.com/macros/s/AKfycbw-M5NMtVVNR8Udtjo6Wpm3LUwTDUN6qrGpBrxbm2oFDgP-E91rsnVGnzo9nWaPM9hHHA/exec";
+const SUBMIT_ENDPOINT = ""; // preview: submissions are off
 
 (function () {
   /* ---- hide anything about an event once it's over ---- */
@@ -712,13 +715,7 @@ const SUBMIT_ENDPOINT = "https://script.google.com/macros/s/AKfycbw-M5NMtVVNR8Ud
     };
 
     try {
-      await fetch(SUBMIT_ENDPOINT, {
-        method: "POST",
-        mode: "no-cors",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify(data),
-        redirect: "follow",
-      });
+      // preview: nothing is sent
       showSuccess();
     } catch (err) {
       showAlert(
