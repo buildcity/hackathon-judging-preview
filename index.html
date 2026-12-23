@@ -237,8 +237,6 @@
 <body>
 <div class="band" aria-hidden="true"></div>
 
-<p style="margin:0;padding:8px 16px;background:#322E25;color:#F7F3EA;font-size:13px;text-align:center">Preview for review. This form doesn't send anything.</p>
-
 <header class="top">
   <div class="wrap">
     <a href="#top" aria-label="Build City">
@@ -599,7 +597,7 @@ function doPost(e) {
    one, then Deploy → Manage deployments → pencil → New version.)
 
    ================================================ */
-const SUBMIT_ENDPOINT = ""; // preview: submissions are off
+const SUBMIT_ENDPOINT = "https://script.google.com/macros/s/AKfycbw-M5NMtVVNR8Udtjo6Wpm3LUwTDUN6qrGpBrxbm2oFDgP-E91rsnVGnzo9nWaPM9hHHA/exec";
 
 (function () {
   /* ---- hide anything about an event once it's over ---- */
@@ -715,7 +713,13 @@ const SUBMIT_ENDPOINT = ""; // preview: submissions are off
     };
 
     try {
-      // preview: nothing is sent
+      await fetch(SUBMIT_ENDPOINT, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(data),
+        redirect: "follow",
+      });
       showSuccess();
     } catch (err) {
       showAlert(
